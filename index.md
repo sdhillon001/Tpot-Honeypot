@@ -1,6 +1,6 @@
-# **Deploying a TPot Honeypot to Capture Real-World Attack Telemetry**
+# **Deploying a TPot Honeypot to Capture Real World Attack Telemetry**
 
-While scrolling on LinkedIn, I came across someone’s post about deploying a Tpot honeypot and the attacker telemetry they managed to collect, and it caught my attention straight away as the data looked genuinely useful and the project seemed interesting. So, I decided to set one up myself and analyse the activity first hand.
+While scrolling on LinkedIn, I came across someone’s post about deploying a Tpot honeypot and the attacker telemetry they managed to collect. This caught my attention straight away as the data looked genuinely useful and the project seemed interesting. So, I decided to set one up myself and analyse the activity first hand.
 
 # **Architecture & Deployment Overview**
 
@@ -8,7 +8,7 @@ While scrolling on LinkedIn, I came across someone’s post about deploying a Tp
 
 To host the Tpot instance, I needed to find a cloud provider. I’d seen a lot of promotional offers online where new users get free credits to try out different platforms, which is what eventually led me to DigitalOcean, as they offer $200 in credit for the first 60 days.
 
-After browsing through the available droplets (VMs) on DigitalOcean, the largest instance I could run within the credit limit was a 4 core machine with 8GB of RAM and 120GB of storage. This met Tpot's minimum system requirements, with memory usage sitting on the higher side at idle, which was fine for my use case.
+After browsing through the available droplets (VMs) on DigitalOcean, the largest instance I could run within the credit limit was a 4 core CPU with 8GB of RAM and 120GB of storage. This met Tpot's minimum system requirements, with memory usage sitting on the higher side at idle, which was fine for my use case.
 
 | Component      | Details                |
 | -------------- | ---------------------- |
@@ -23,7 +23,7 @@ After browsing through the available droplets (VMs) on DigitalOcean, the largest
 
 As mentioned earlier, I went with Ubuntu 22.04 LTS as it’s a supported distro for Tpot. Once the system was up and fully updated, I created a user called John as it’s a fairly common username, and I was curious to see how often it would show up in automated login attempts.
 
-From there, I switched into the home directory of John, pulled the official Tpot repository from Github, and ran the installer script. 
+From there, I switched into the home directory of John, pulled the official Tpot repo from Github, and ran the installer script. 
 
 Before installing Tpot, SSH access was set up using a strong password. However, after the installation completed and the system rebooted, SSH was automatically moved off the default port 22 to 64295, with access requiring both a password and an SSH key. 
 
@@ -35,7 +35,7 @@ Tpot offers a wide variety of honeypots that can be deployed to capture differen
     
 - **Log4Pot** – A honeypot designed to capture exploitation attempts targeting the Log4Shell vulnerability (CVE-2021-44228).
     
-- **Mailoney** – An SMTP honeypot used to capture and log email-based attacks.
+- **Mailoney** – An SMTP honeypot used to capture and log email based attacks.
     
 - **Dionaea** – A malware focused honeypot designed to capture exploit payloads across services such as SMB and FTP.
     
@@ -43,16 +43,16 @@ Tpot offers a wide variety of honeypots that can be deployed to capture differen
 
 # **Honeypot Telemetry**
 
-I deployed the honeypot around midnight on **2 December 2025** and let it run until **9 December 2025**. After letting it run for a week, I went back to review what it had picked up, and the built in ELK stack made it easy to dig through the logs and understand the activity. It also comes with dashboards showing some useful stats, which are shown below.
+I deployed the honeypot around midnight on **2 December 2025** and let it run until **9 December 2025**. After letting it run for a week, I was ready to review what was found and the built-in ELK stack made it easy to dig through logs and understand the activity. It also comes with dashboards showing some useful stats, which are shown below.
 
 ### <u>Honeypots</u>
 
-Over the week-long run, the logs showed that the three most targeted honeypots were 
+Over the week long run, the logs showed that the three most targeted honeypots were 
 **Honeytrap**, **Cowrie**, and **SentryPeer**.
 
 1. **Honeytrap** is a generic network honeypot that listens on multiple TCP ports and captures incoming connection attempts, making it effective for collecting large volumes of scanning and probing activity.
-2. **Cowrie** is an SSH and Telnet honeypot designed to capture brute-force login attempts and record attacker interaction once a connection is established.
-3. **SentryPeer** focuses on detecting peer-to-peer style scanning and exploitation behaviour, commonly associated with automated botnet activity.
+2. **Cowrie** is an SSH and Telnet honeypot designed to capture brute force login attempts and record attacker interaction once a connection is established.
+3. **SentryPeer** focuses on detecting peer to peer style scanning and exploitation behaviour, commonly associated with automated botnet activity.
 
 ![alt text](Honeypots-1.png)
 
